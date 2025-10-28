@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islamic Finance Report Qatar 2024</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-accent': 'var(--brand-accent)',
+            'brand-maroon': '#8a1538',
+            'brand-gold': '#c4a25d',
+            'brand-gray': '#6b7280',
+            'brand-light-maroon': '#b95c79',
+            'brand-light-gold': '#e6d5b8',
+            'brand-light-gray': '#d1d5db',
+            'brand-red': '#ef4444',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --brand-accent: #8a1538; /* Default accent color (Qatar Maroon) */
+      --text-color-light: #1f2937;
+      --text-color-dark: #f9fafb;
+      --bg-light: #f9fafb;
+      --bg-dark: #111827;
+      --card-bg-light: #ffffff;
+      --card-bg-dark: #1f2937;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-color-light);
+    }
+    html.dark body {
+      background-color: var(--bg-dark);
+      color: var(--text-color-dark);
+    }
+
+    .chart-card {
+      background-color: var(--card-bg-light);
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+    .chart-card:hover {
+       box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+       transform: translateY(-4px);
+    }
+
+    html.dark .chart-card {
+       background-color: var(--card-bg-dark);
+       border: 1px solid #374151; /* gray-700 */
+    }
+    
+    html {
+      visibility: hidden;
+    }
+  </style>
+  
+  <!-- Theme initialization script to prevent FOUC -->
+  <script>
+    (function() {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+        const accentColor = localStorage.getItem('accentColor');
+        if (accentColor) {
+          document.documentElement.style.setProperty('--brand-accent', accentColor);
+        }
+      } catch (e) {
+        // Ignore
+      } finally {
+        document.documentElement.style.visibility = 'visible';
+      }
+    })();
+  </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  
+  <div id="root"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "recharts": "https://aistudiocdn.com/recharts@^3.3.0",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.548.0"
+      }
+    }
+  </script>
+
+  <script type="module" src="index.tsx"></script>
+
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
